@@ -1,0 +1,67 @@
+﻿using Amazon.DynamoDBv2;
+using Amazon.DynamoDBv2.Model;
+using RegionpocApi.Settings;
+
+namespace RegionpocApi.Infrastructure
+{
+    // Creates all DynamoDB tables defined in appsettings.json if they do not already exist
+    public static class DynamoDbInitializer
+    {
+        public static async Task EnsureTablesExistAsync(IAmazonDynamoDB dynamoDb, DynamoDbSettings settings)
+        {
+            // Fetch the list of already existing tables once
+            var existingTables = await dynamoDb.ListTablesAsync();
+
+            // Loop over every table defined in DynamoDb:Tables in appsettings.json
+            foreach (var (logicalName, tableConfig) in settings.Tables)
+            {
+                if (existingTables.TableNames.Contains(tableConfig.TableName))
+                {
+                    Console.WriteLine($"[DynamoDB] Table '{tableConfig.TableName}' already exists. Skipping.");
+                    continue;
+                }
+
+                Console.WriteLine($"[DynamoDB] Creating table '{tableConfig.TableName}' " +
+                                  $"(PartitionKey: {tableConfig.PartitionKey} [{tableConfig.KeyType}])...");
+
+                // Map the string key type from config ("S", "N", "B") to the SDK enum
+                var keyType = tableConfig.KeyType.ToUpperInvariant() switch
+                {
+                    "N" => ScalarAttributeType.N,
+                    "B" => ScalarAttributeType.B,
+                    _   => ScalarAttributeType.S
+                };
+
+                var request = new CreateTableRequest
+                {
+                    TableName = tableConfig.TableName,
+
+                    AttributeDefinitions = new List<AttributeDefinition>
+                    {
+                        new AttributeDefinition
+                        {
+                            AttributeName = tableConfig.PartitionKey,
+                            AttributeType = keyType
+                        }
+                    },
+
+                    KeySchema = new List<KeySchemaElement>
+                    {
+                        new KeySchemaElement
+                        {
+                            AttributeName = tableConfig.PartitionKey,
+                            KeyType       = KeyType.HASH
+                        }
+                    },
+
+                    // PAY_PER_REQUEST: no need to pre-provision read/write capacity
+                    BillingMode = BillingMode.PAY_PER_REQUEST
+                };
+
+                await dynamoDb.CreateTableAsync(request);
+
+                Console.WriteLine($"[DynamoDB] Table '{tableConfig.TableName}' created successfully.");
+            }
+        }
+    }
+}

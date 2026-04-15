@@ -1,0 +1,33 @@
+﻿version: "3.8"
+
+services:
+
+  # ---------------------------------------------------------
+  # Local DynamoDB running in Docker (no AWS account needed)
+  # ---------------------------------------------------------
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    ports:
+      - "8000:8000"           # Map container port 8000 to localhost:8000
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+    # -sharedDb   : single shared database file for all connections
+    # -inMemory   : data is stored in memory (resets on container restart)
+
+  # ---------------------------------------------------------
+  # .NET 8 API
+  # ---------------------------------------------------------
+  regionpocapi:
+    build:
+      context: ./RegionpocApi
+      dockerfile: Dockerfile
+    container_name: regionpocapi
+    ports:
+      - "5000:8080"           # Access API at http://localhost:5000
+    environment:
+      # Override ServiceUrl to use the Docker service name instead of localhost
+      - DynamoDb__ServiceUrl=http://dynamodb-local:8000
+      - DynamoDb__TableName=Regions
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - dynamodb-local        # Start DynamoDB before the API

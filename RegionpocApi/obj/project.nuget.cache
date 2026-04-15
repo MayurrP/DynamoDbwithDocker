@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "dgSpecHash": "cwwlX11zuqk=",
+  "success": true,
+  "projectFilePath": "C:\\repos\\Practice\\RegionService\\RegionpocApi\\RegionpocApi.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\awssdk.core\\3.7.300.11\\awssdk.core.3.7.300.11.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\awssdk.dynamodbv2\\3.7.300.11\\awssdk.dynamodbv2.3.7.300.11.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\awssdk.extensions.netcore.setup\\3.7.300\\awssdk.extensions.netcore.setup.3.7.300.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\2.0.0\\microsoft.extensions.configuration.abstractions.2.0.0.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\2.0.0\\microsoft.extensions.dependencyinjection.abstractions.2.0.0.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\2.0.0\\microsoft.extensions.logging.abstractions.2.0.0.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\microsoft.extensions.primitives\\2.0.0\\microsoft.extensions.primitives.2.0.0.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\microsoft.openapi\\1.6.14\\microsoft.openapi.1.6.14.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\swashbuckle.aspnetcore\\6.6.2\\swashbuckle.aspnetcore.6.6.2.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\swashbuckle.aspnetcore.swagger\\6.6.2\\swashbuckle.aspnetcore.swagger.6.6.2.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\6.6.2\\swashbuckle.aspnetcore.swaggergen.6.6.2.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\swashbuckle.aspnetcore.swaggerui\\6.6.2\\swashbuckle.aspnetcore.swaggerui.6.6.2.nupkg.sha512",
+    "C:\\Users\\Mayur.Pakhale\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\4.4.0\\system.runtime.compilerservices.unsafe.4.4.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1603",
+      "level": "Warning",
+      "message": "RegionpocApi depends on AWSSDK.Extensions.NETCore.Setup (>= 3.7.7.1) but AWSSDK.Extensions.NETCore.Setup 3.7.7.1 was not found. AWSSDK.Extensions.NETCore.Setup 3.7.300 was resolved instead.",
+      "projectPath": "C:\\repos\\Practice\\RegionService\\RegionpocApi\\RegionpocApi.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\repos\\Practice\\RegionService\\RegionpocApi\\RegionpocApi.csproj",
+      "libraryId": "AWSSDK.Extensions.NETCore.Setup",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

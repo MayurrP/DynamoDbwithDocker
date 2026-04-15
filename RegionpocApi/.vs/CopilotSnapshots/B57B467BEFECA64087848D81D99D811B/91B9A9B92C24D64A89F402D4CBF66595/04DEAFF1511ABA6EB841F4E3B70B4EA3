@@ -1,0 +1,39 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "DynamoDb": {
+    "ServiceUrl": "http://localhost:8000",
+
+    "Tables": {
+      "Regions": {
+        "TableName": "Regions",
+        "PartitionKey": "RegionId",
+        "KeyType": "S"
+      },
+      "Countries": {
+        "TableName": "Countries",
+        "PartitionKey": "CountryId",
+        "KeyType": "S"
+      },
+      "Cities": {
+        "TableName": "Cities",
+        "PartitionKey": "CityId",
+        "KeyType": "S"
+      }
+    }
+  },
+
+  "RegionSeedData": [
+    { "RegionId": "R001", "RegionName": "North America", "Country": "USA",     "IsActive": true  },
+    { "RegionId": "R002", "RegionName": "Europe",        "Country": "Germany", "IsActive": true  },
+    { "RegionId": "R003", "RegionName": "Asia Pacific",  "Country": "Japan",   "IsActive": true  },
+    { "RegionId": "R004", "RegionName": "Middle East",   "Country": "UAE",     "IsActive": true  },
+    { "RegionId": "R005", "RegionName": "South America", "Country": "Brazil",  "IsActive": false }
+  ]
+}

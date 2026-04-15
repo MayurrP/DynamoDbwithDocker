@@ -1,0 +1,36 @@
+﻿namespace RegionpocApi.Settings
+{
+    // Holds DynamoDB connection settings loaded from appsettings.json
+    public class DynamoDbSettings
+    {
+        // The local DynamoDB URL when running via Docker e.g. http://localhost:8000
+        public string ServiceUrl { get; set; } = string.Empty;
+
+        // All DynamoDB tables keyed by a logical name e.g. "Regions", "Countries"
+        // Each table defines its own name, partition key and key type
+        public Dictionary<string, TableConfig> Tables { get; set; } = new();
+
+        // Helper: get a specific table config by logical name
+        // Throws if not found so misconfiguration is caught early at startup
+        public TableConfig GetTable(string logicalName)
+        {
+            if (!Tables.TryGetValue(logicalName, out var config))
+                throw new InvalidOperationException(
+                    $"DynamoDB table config '{logicalName}' not found in appsettings.json under DynamoDb:Tables.");
+            return config;
+        }
+    }
+
+    // Configuration for a single DynamoDB table
+    public class TableConfig
+    {
+        // Actual DynamoDB table name
+        public string TableName { get; set; } = string.Empty;
+
+        // Partition (hash) key attribute name e.g. "RegionId"
+        public string PartitionKey { get; set; } = string.Empty;
+
+        // DynamoDB key type: "S" = String, "N" = Number, "B" = Binary
+        public string KeyType { get; set; } = "S";
+    }
+}

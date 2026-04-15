@@ -1,0 +1,73 @@
+﻿using Amazon.DynamoDBv2;
+using Amazon.Runtime;
+using RegionpocApi.Infrastructure;
+using RegionpocApi.Repositories;
+using RegionpocApi.Settings;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// -------------------------------------------------------
+// 1. Bind DynamoDB settings from appsettings.json
+// -------------------------------------------------------
+builder.Services.Configure<DynamoDbSettings>(
+    builder.Configuration.GetSection("DynamoDb"));
+
+var dynamoDbSettings = builder.Configuration
+    .GetSection("DynamoDb")
+    .Get<DynamoDbSettings>()!;
+
+// -------------------------------------------------------
+// 2. Register Amazon DynamoDB client pointing to Docker
+//    Uses dummy credentials because local DynamoDB
+//    does not need real AWS credentials
+// -------------------------------------------------------
+builder.Services.AddSingleton<IAmazonDynamoDB>(_ =>
+{
+    var clientConfig = new AmazonDynamoDBConfig
+    {
+        ServiceURL = dynamoDbSettings.ServiceUrl   // e.g. http://localhost:8000
+    };
+
+    // Dummy credentials - required by SDK but not validated by local DynamoDB
+    var credentials = new BasicAWSCredentials("dummy", "dummy");
+
+    return new AmazonDynamoDBClient(credentials, clientConfig);
+});
+
+// -------------------------------------------------------
+// 3. Register Repository
+// -------------------------------------------------------
+builder.Services.AddScoped<IRegionRepository, RegionRepository>();
+
+// -------------------------------------------------------
+// 4. Add Controllers + Swagger
+// -------------------------------------------------------
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+// -------------------------------------------------------
+// 5. Auto-create the DynamoDB table on startup
+// -------------------------------------------------------
+using (var scope = app.Services.CreateScope())
+{
+    var dynamoDb = scope.ServiceProvider.GetRequiredService<IAmazonDynamoDB>();
+    await DynamoDbInitializer.EnsureTableExistsAsync(dynamoDb, dynamoDbSettings);
+}
+
+// -------------------------------------------------------
+// 6. HTTP Pipeline
+// -------------------------------------------------------
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+
+app.Run();

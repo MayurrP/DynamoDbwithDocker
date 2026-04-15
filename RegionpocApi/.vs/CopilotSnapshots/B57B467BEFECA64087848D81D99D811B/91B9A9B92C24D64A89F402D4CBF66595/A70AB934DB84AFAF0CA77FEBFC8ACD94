@@ -1,0 +1,12 @@
+﻿namespace RegionpocApi.Settings
+{
+    // Holds DynamoDB connection settings loaded from appsettings.json
+    public class DynamoDbSettings
+    {
+        // The local DynamoDB URL when running via Docker e.g. http://localhost:8000
+        public string ServiceUrl { get; set; } = string.Empty;
+
+        // DynamoDB table name for regions
+        public string TableName { get; set; } = string.Empty;
+    }
+}

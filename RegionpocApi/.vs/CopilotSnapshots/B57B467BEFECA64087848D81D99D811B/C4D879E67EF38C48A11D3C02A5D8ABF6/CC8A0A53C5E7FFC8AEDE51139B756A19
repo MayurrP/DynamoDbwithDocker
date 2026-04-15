@@ -1,0 +1,15 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  // DynamoDB settings - ServiceUrl points to local Docker container
+  "DynamoDb": {
+    "ServiceUrl": "http://localhost:8000",
+    "TableName": "Regions"
+  }
+}
