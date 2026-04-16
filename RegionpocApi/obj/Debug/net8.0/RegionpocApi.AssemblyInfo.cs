@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RegionpocApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+134a3c1ab21c7725cf6b0cd16ab5a3347460d425")]
 [assembly: System.Reflection.AssemblyProductAttribute("RegionpocApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RegionpocApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
